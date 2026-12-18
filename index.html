@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18g Coffee menu</title>
+<meta name="claude:search" content="Full drinks and food menu for 18g Coffee & Roastery in one scrolling, phone-friendly page. Customers scan a QR code and browse coffee, Lab Experience drinks, lattes, matcha, chai, refreshers and deli with prices. Dark espresso brown header with cream cards, like a café menu board.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3ebe0;--ink:#2a1d17;--brown:#3a2a22;--card:#fffaf3;--mute:#7a6658;--gold:#c99a4b;--line:#e3d6c6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0}
+html{scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--brown);color:#f3ebe0;padding:28px 18px 22px;text-align:center}
+.logo{font:44px/1 "DM Serif Display",serif;letter-spacing:-1px}
+.logo small{display:block;font:600 13px/1.6 "Plus Jakarta Sans",sans-serif;letter-spacing:.5px;color:#d9c7b3;margin-top:6px}
+nav{position:sticky;top:0;z-index:5;background:var(--brown);border-top:1px solid #4d3a30;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+nav a{flex:none;color:#f3ebe0;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid #5a463a;min-height:40px;display:flex;align-items:center}
+nav a:focus-visible,nav a:hover{background:var(--gold);color:var(--brown);border-color:var(--gold)}
+</style>
+<header>
+  <div class="logo">18g<small>Coffee &amp; Roastery · Niles</small></div>
+</header>
+<nav id="nav" aria-label="Menu sections"></nav>
+
+<style>
+main{max-width:760px;margin:0 auto;padding:8px 14px 40px}
+.part{font:30px/1.1 "DM Serif Display",serif;margin:30px 4px 6px;color:var(--brown)}
+.sizes{color:var(--mute);font-size:14px;margin:0 4px 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 8px;margin-top:14px}
+section.lab{background:var(--brown);color:#f3ebe0;border-color:var(--brown)}
+section h2{font:24px/1.15 "DM Serif Display",serif}
+section .note{font-size:14px;color:var(--mute);margin:4px 0 6px}
+section.lab .note{color:#d9c7b3}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line)}
+section.lab .item{border-color:#55423a}
+.item:first-of-type{border-top:0}
+.name{font-weight:800;font-size:16px}
+.price{font-weight:800;color:var(--gold);font-size:17px;text-align:right}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+section.lab .tag{border-color:#6b5548;color:#d9c7b3}
+.tag.sig{background:var(--gold);border-color:var(--gold);color:var(--brown)}
+.desc{grid-column:1/-1;font-size:14px;color:var(--mute)}
+section.lab .desc{color:#d9c7b3}
+.plain{padding:6px 0 12px;color:var(--mute)}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.extras ul{list-style:none;margin:8px 0 10px;padding:0}
+.extras li{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 30px}
+footer b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+</style>
+<main id="menu"></main>
+<footer><b>Ask your barista about milk options</b>Prices shown are for medium (M). 5618 W Touhy Ave, Niles, IL 60714</footer>
+
+<script>
+{
+const S='SIG';
+const parts=[
+ {title:'Coffee',sections:[
+  {id:'lab',name:'The Lab Experience',lab:true,note:'Slow brews, espresso & matcha. Any drink here can be made with the beans of your choice.',items:[
+   ['Old Fashioned','9.45',['Iced','One size']],['Espressotini','9.45',['Iced','One size']],['Treviso','9.45',['Iced','One size']],
+   ['Jasmine Bloom','9.45',['Iced','One size']],['Smokey Passion','9.45',['Iced','One size']],['Blue Jersey Matcha','9.45',['Iced','One size']],
+   ['Geneva Rose Matcha','9.45',['Iced','One size']],['Pom Matcha','9.45',['Iced','One size']],['Aeropress','9.45',['Hot','One size']],['Pour Over','9.45',['Hot','One size']]]},
+  {id:'classic',name:'Classic',items:[
+   ['Americano','4.45',['Hot','Iced','M / L'],'Espresso and water — bold and simple.'],
+   ['Cappuccino','6.45',['Hot','One size'],'Espresso topped with airy milk foam.'],
+   ['Flat White','6.45',['Hot','One size'],'Espresso with silky steamed milk and very little foam.'],
+   ['Cortado','6.45',['Hot','One size'],'Espresso balanced with a touch of steamed milk.'],
+   ['Macchiato','6.45',['Hot','Iced','One size']],
+   ['Double Shot Espresso','4.45',['Hot','One size'],'Two shots of espresso, straight up.'],
+   ['Iced Caramel Macchiato','6.45',['Iced','M / L']]]},
+  {id:'speciality',name:'Speciality Espresso',items:[
+   ['Cafe Latte','6.95',['Hot','Iced','M / L'],'Choose a flavor: Spanish, Caramel, Mocha, Salted Caramel, Pistachio — $1 more.'],
+   ['Salep Latte','8.45',[S,'Hot','Iced','M / L'],'Espresso, milk, salep syrup and caramel.'],
+   ['Nutella Latte','7.95',['Hot','Iced','M / L'],'Espresso, milk and Nutella.'],
+   ['Biscoff Latte','8.45',[S,'Hot','Iced','M / L'],'Espresso, milk and Biscoff butter.'],
+   ['Honey Saffron Latte','7.95',['Hot','Iced','M / L'],'Espresso, milk and saffron, honey-rimmed.'],
+   ['White Silk Latte','7.95',['Hot','Iced','M / L'],'Espresso, milk, saffron syrup and white chocolate.'],
+   ['Crimson Mocha Latte','7.95',['Hot','Iced','M / L'],'Espresso, milk, apple syrup and white chocolate.'],
+   ['Banana Bread Latte','8.45',[S,'Iced','M / L'],'Espresso, milk, banana syrup.'],
+   ['Palms Mont Blanc Latte','7.95',['Iced','One size'],'Iced espresso with vanilla syrup and vanilla cold foam.'],
+   ['Golden Shaken Espresso','8.45',['Iced','M / L'],'Espresso, brown sugar and caramel sauce, shaken with ice.']]},
+  {id:'winter',name:'Winter Lattes',items:[
+   ['Peppermint White Mocha Latte','8.45',['Hot','Iced','M / L']],['Tiramisu Latte','8.45',['Hot','Iced','M / L']],['Ube Latte','8.45',['Hot','M / L']]]}
+ ]},
+ {title:'Beyond coffee',sections:[
+  {id:'matcha',name:'Ceremonial Matcha',items:[
+   ['Classic Matcha','7.99',[S,'Iced','M / L'],'Whisked matcha and milk — earthy and creamy.'],
+   ['Banana Bread Matcha','7.99',[S,'Iced','M / L'],'Matcha and milk with banana syrup.'],
+   ['Mango Matcha','7.99',[S,'Iced','M / L'],'Matcha and milk with mango puree.'],
+   ['Strawberry Matcha','7.99',[S,'Iced','M / L'],'Matcha and milk with strawberry puree and strawberry syrup.'],
+   ['Nutella Matcha','7.99',[S,'Iced','M / L'],'Matcha and milk with Nutella and vanilla.'],
+   ['Fig Matcha','7.99',[S,'Iced','M / L'],'Matcha and milk with fig puree and vanilla.']]},
+  {id:'chai',name:'Chai',items:[
+   ['Desert Chai','4.99',['Hot','M / L'],'House mix, creamy and warm.'],
+   ['Turkish Coffee','4.99',['Hot','One size'],'Finely ground Turkish coffee, brewed traditionally; strong and rich.'],
+   ['Karak Chai','4.99',['Hot','M / L'],'Karak tea — strong, creamy and spiced.'],
+   ['Valencia Hot Choco','6.45',['Hot','M / L'],'Dark chocolate and tangerine, frothed milk.']]},
+  {id:'refreshers',name:'Refreshers',items:[
+   ['Strawberry Acai','7.99',[S,'Iced','M / L'],'Strawberry puree and syrup with mojito mix, shaken with ice.'],
+   ['Mango Dragon Fruit','7.99',[S,'Iced','M / L'],'Dragon fruit, mango and mojito mix, shaken with ice.'],
+   ['Passion Guava','7.45',['Iced','M / L'],'Passion fruit, guava and mojito mix, shaken with ice.'],
+   ['Guava Berry Eclipse','7.45',['Iced','M / L'],'Guava and blueberry, shaken with ice.'],
+   ['Pina Colada','7.45',['Iced','M / L'],'Pineapple and coconut, shaken with ice.'],
+   ['Pomegranate Mojito','7.45',['Iced','M / L'],'Pomegranate syrup, mojito mix and frosted mint.'],
+   ['Cola Cloud','7.45',['Iced','One size'],'Cola, espresso and cold foam over ice.']]},
+  {id:'deli',name:'Deli',items:[
+   ['Chipotle Chicken Focaccia','12.45',[],'Focaccia, cheese, buffalo chicken, spicy chipotle mayo, tomato, avocado.'],
+   ['Roast Beef Focaccia','12.45',[],'Focaccia, cheese, roast beef, spicy chipotle mayo, tomato, avocado.']]},
+  {id:'bakery',name:'Viennoiserie & Patisserie',plain:'Freshly baked pastries daily — ask your barista what’s in the case today.'}
+ ]}
+];
+const extras={id:'extras',add:['Go large — $1','Add a double shot — $3','Alternative milk — $0.50','Add foam — $1','Add a flavor — $1'],foam:['Vanilla','Banana','Strawberry','Fall']};
+
+const tag=t=>t===S?'<span class="tag sig">Signature</span>':`<span class="tag">${t}</span>`;
+const item=([n,p,t,d])=>`<div class="item"><div class="name">${n}</div><div class="price">${p}</div>${t.length?`<div class="tags">${t.map(tag).join('')}</div>`:''}${d?`<div class="desc">${d}</div>`:''}</div>`;
+const sec=s=>`<section id="${s.id}"${s.lab?' class="lab"':''}><h2>${s.name}</h2>${s.note?`<p class="note">${s.note}</p>`:''}${s.plain?`<p class="plain">${s.plain}</p>`:s.items.map(item).join('')}</section>`;
+
+document.getElementById('menu').innerHTML=parts.map(p=>`<h1 class="part">${p.title}</h1>`+(p.title==='Coffee'?'<p class="sizes">M = 12 oz hot · 16 oz iced &nbsp;·&nbsp; L = 16 oz hot · 20 oz iced</p>':'')+p.sections.map(sec).join('')).join('')
+ +`<section id="extras"><div class="extras"><div><h2>Add-ons</h2><ul>${extras.add.map(a=>`<li>${a}</li>`).join('')}</ul></div><div><h2>Add a cold foam</h2><ul>${extras.foam.map(a=>`<li>${a}</li>`).join('')}</ul></div></div></section>`;
+
+const links=[...parts.flatMap(p=>p.sections),{id:'extras',name:'Add-ons'}].map(s=>`<a href="#${s.id}">${s.name.replace('Viennoiserie & Patisserie','Pastries').replace('Speciality Espresso','Lattes').replace('The Lab Experience','The Lab').replace('Ceremonial Matcha','Matcha')}</a>`).join('');
+document.getElementById('nav').innerHTML=links;
+}
+</script>
+</body>
+</html>
